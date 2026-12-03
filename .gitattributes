@@ -1,0 +1,8 @@
+*.sh text eol=lf
+*.awk text eol=lf
+*.jq text eol=lf
+*.md text eol=lf
+*.json text eol=lf
+*.yml text eol=lf
+*.sha256 text eol=lf
+.env.example text eol=lf

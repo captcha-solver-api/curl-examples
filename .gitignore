@@ -1,0 +1,13 @@
+# Environment variables
+.env
+
+# Logs and temporary files
+*.log
+*.tmp
+
+# OS specific files
+.DS_Store
+Thumbs.db
+
+# Local quality-check binaries
+.tools/

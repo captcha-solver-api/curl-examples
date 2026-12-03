@@ -1,0 +1,70 @@
+name: Offline shell checks
+
+# Run checks on demand; pushing this file does not start a workflow.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Bash ${{ matrix.bash }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        bash: ['system', '4.4']
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Install runtime and build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential curl jq coreutils xz-utils
+
+      - name: Install pinned shell quality tools
+        shell: bash
+        run: |
+          set -euo pipefail
+          tool_dir="$RUNNER_TEMP/captcha-shell-tools"
+          mkdir -p "$tool_dir"
+          curl --fail --silent --show-error --location \
+            https://github.com/koalaman/shellcheck/releases/download/v0.11.0/shellcheck-v0.11.0.linux.x86_64.tar.xz \
+            --output "$RUNNER_TEMP/shellcheck.tar.xz"
+          tar -xJf "$RUNNER_TEMP/shellcheck.tar.xz" -C "$RUNNER_TEMP"
+          cp "$RUNNER_TEMP/shellcheck-v0.11.0/shellcheck" "$tool_dir/shellcheck"
+          curl --fail --silent --show-error --location \
+            https://github.com/mvdan/sh/releases/download/v3.12.0/shfmt_v3.12.0_linux_amd64 \
+            --output "$tool_dir/shfmt"
+          chmod +x "$tool_dir/shellcheck" "$tool_dir/shfmt"
+          printf '%s\n' "$tool_dir" >> "$GITHUB_PATH"
+
+      - name: Build minimum supported Bash
+        if: matrix.bash == '4.4'
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --fail --silent --show-error --location \
+            https://ftp.gnu.org/gnu/bash/bash-4.4.tar.gz \
+            --output "$RUNNER_TEMP/bash-4.4.tar.gz"
+          tar -xzf "$RUNNER_TEMP/bash-4.4.tar.gz" -C "$RUNNER_TEMP"
+          cd "$RUNNER_TEMP/bash-4.4"
+          ./configure --prefix="$RUNNER_TEMP/bash-minimum" --without-bash-malloc
+          make -j2
+          make install
+          printf '%s\n' "$RUNNER_TEMP/bash-minimum/bin" >> "$GITHUB_PATH"
+
+      - name: Run offline checks
+        shell: bash
+        run: |
+          set -euo pipefail
+          bash --version
+          curl --version
+          jq --version
+          shellcheck --version
+          shfmt --version
+          bash scripts/check.sh
