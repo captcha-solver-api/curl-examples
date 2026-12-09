@@ -70,6 +70,8 @@ independently of cURL's connection to the API. Extract dynamic CAPTCHA parameter
 | Yandex SmartCaptcha | `YandexSmartCaptchaTaskProxyless` / `YandexSmartCaptchaTask` | [Example](examples/yandex/yandex_smartcaptcha_proxyless.sh) | [Example](examples/yandex/yandex_smartcaptcha_proxy.sh) |
 | GeeTest v3 | `GeeTestTaskProxyless` / `GeeTestTask` | [Example](examples/geetest/geetest_v3_proxyless.sh) | [Example](examples/geetest/geetest_v3_proxy.sh) |
 | GeeTest v4 | `GeeTestTaskProxyless` / `GeeTestTask` | [Example](examples/geetest/geetest_v4_proxyless.sh) | [Example](examples/geetest/geetest_v4_proxy.sh) |
+| Friendly Captcha v1 | `FriendlyCaptchaTaskProxyless` / `FriendlyCaptchaTask` | [Example](examples/friendly/friendly_captcha_v1_proxyless.sh) | [Example](examples/friendly/friendly_captcha_v1_proxy.sh) |
+| Friendly Captcha v2 | `FriendlyCaptchaTaskProxyless` / `FriendlyCaptchaTask` | [Example](examples/friendly/friendly_captcha_v2_proxyless.sh) | [Example](examples/friendly/friendly_captcha_v2_proxy.sh) |
 | Tencent | `TencentTaskProxyless` / `TencentTask` | [Example](examples/tencent/tencent_proxyless.sh) | [Example](examples/tencent/tencent_proxy.sh) |
 
 Image tasks use local files and need no target URL, site key, or proxy:

@@ -58,12 +58,20 @@ request explicitly; setting an unused environment variable does not add it to th
 | Yandex token | `YANDEX_SMARTCAPTCHA_TARGET_URL`, `YANDEX_SMARTCAPTCHA_SITE_KEY` | SmartCaptcha widget initialization. |
 | GeeTest v3 | `GEETEST_V3_TARGET_URL`, `GEETEST_V3_GT`, `GEETEST_V3_CHALLENGE` | Extract the current CAPTCHA parameters yourself before running. |
 | GeeTest v4 | `GEETEST_V4_TARGET_URL`, `GEETEST_V4_CAPTCHA_ID` | Loader/init parameters; sent as `initParameters.captcha_id` with numeric `version: 4`. |
+| Friendly Captcha v1 | `FRIENDLY_CAPTCHA_V1_TARGET_URL`, `FRIENDLY_CAPTCHA_V1_SITE_KEY` | Widget `data-sitekey`; sends `version: "v1"`. Optional `FRIENDLY_CAPTCHA_V1_MODULE_SCRIPT` / `FRIENDLY_CAPTCHA_V1_NOMODULE_SCRIPT` supply the corresponding script URLs independently. |
+| Friendly Captcha v2 | `FRIENDLY_CAPTCHA_V2_TARGET_URL`, `FRIENDLY_CAPTCHA_V2_SITE_KEY` | Widget `data-sitekey`; sends `version: "v2"`. Optional `FRIENDLY_CAPTCHA_V2_MODULE_SCRIPT` / `FRIENDLY_CAPTCHA_V2_NOMODULE_SCRIPT` supply the corresponding script URLs independently. |
 | Tencent | `TENCENT_TARGET_URL`, `TENCENT_APP_ID` | TencentCaptcha initialization. Optional `TENCENT_SCRIPT_URL` supplies `captchaScript` when needed. |
 
 For every **Proxy** command also export `PROXY_TYPE`, `PROXY_ADDRESS`, and integer `PROXY_PORT`.
 Optional authentication uses `PROXY_LOGIN` and `PROXY_PASSWORD`. These configure the solver's
 proxy; cURL connects to the API directly. If you have no proxy, choose a **Proxyless** command.
 The examples do not extract parameters or refresh saved session values.
+
+For Friendly Captcha, use the page and sitekey for the selected version. Script URLs come from
+the widget's `type="module"` and `nomodule` script tags; leave unused fields empty.
+When applying a token, block the widget script before loading the target page.
+See [token usage](https://captcha-solver.com/en/docs/token-usage#friendly-captcha); these scripts
+only demonstrate the API requests.
 
 ## Submit one CAPTCHA
 
@@ -96,6 +104,10 @@ The ID shown here is a demonstration.
 | GeeTest v3 | Proxy | `bash examples/geetest/geetest_v3_proxy.sh` |
 | GeeTest v4 | Proxyless | `bash examples/geetest/geetest_v4_proxyless.sh` |
 | GeeTest v4 | Proxy | `bash examples/geetest/geetest_v4_proxy.sh` |
+| Friendly Captcha v1 | Proxyless | `bash examples/friendly/friendly_captcha_v1_proxyless.sh` |
+| Friendly Captcha v1 | Proxy | `bash examples/friendly/friendly_captcha_v1_proxy.sh` |
+| Friendly Captcha v2 | Proxyless | `bash examples/friendly/friendly_captcha_v2_proxyless.sh` |
+| Friendly Captcha v2 | Proxy | `bash examples/friendly/friendly_captcha_v2_proxy.sh` |
 | Tencent | Proxyless | `bash examples/tencent/tencent_proxyless.sh` |
 | Tencent | Proxy | `bash examples/tencent/tencent_proxy.sh` |
 | Image-to-Text digits | Not applicable | `bash examples/image/image_to_text_digits.sh` |
@@ -149,7 +161,7 @@ For example, this is a demonstration digits response:
 | CAPTCHA | Ready response fields |
 | --- | --- |
 | reCAPTCHA v2 / Enterprise / v3 | `solution.gRecaptchaResponse` string |
-| Turnstile / Cloudflare Challenge / Yandex token | `solution.token` string |
+| Turnstile / Cloudflare Challenge / Yandex token / Friendly Captcha v1/v2 | `solution.token` string |
 | Image-to-Text | `solution.text` string |
 | Coordinates / Yandex image | `solution.coordinates` ordered array of numeric `x`/`y` points |
 | GeeTest v3 | `solution.challenge`, `validate`, `seccode` strings |

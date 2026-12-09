@@ -54,4 +54,14 @@ if validate_comments "$scratch/broken.sh" "$result"; then
   printf 'Invalid processing response comment was accepted.\n' >&2
   exit 1
 fi
-printf '4 invalid response comment regressions rejected.\n'
+for version in v1 v2; do
+  file="friendly/friendly_captcha_${version}_proxyless.sh"
+  expected=$(jq -c --arg file "$file" '.[] | select(.file == $file)' <<<"$fixtures")
+  sed 's/^# *"token": .*/#     "token": 7/' \
+    "$repository_root/examples/$file" >"$scratch/broken.sh"
+  if validate_comments "$scratch/broken.sh" "$expected"; then
+    printf 'Invalid Friendly Captcha token comment was accepted: %s\n' "$file" >&2
+    exit 1
+  fi
+done
+printf '6 invalid response comment regressions rejected.\n'
