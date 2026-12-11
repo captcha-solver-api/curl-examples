@@ -8,6 +8,7 @@ bash test/input_failures.sh
 bash test/fixture_validation.sh
 bash test/recaptcha_v2.sh
 bash test/requests.sh
+bash test/friendly_captcha.sh
 bash test/comment_validation.sh
 bash test/assets.sh
 printf 'All offline checks passed.\n'

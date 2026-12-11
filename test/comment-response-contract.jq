@@ -12,6 +12,8 @@ def valid_solution($expected):
   elif $expected.task.type | test("^(Turnstile|YandexSmartCaptcha)") then
     string_fields(["token"])
     and (if has("userAgent") then .userAgent | nonempty_string else true end)
+  elif $expected.task.type | startswith("FriendlyCaptcha") then
+    string_fields(["token"])
   elif $expected.task.type == "ImageToTextTask" then
     string_fields(["text"])
   elif $expected.task.type == "CoordinatesTask" or $expected.task.type == "SmartCaptchaTask" then

@@ -54,15 +54,17 @@ Each must exit before contacting transport, without depending on credentials or 
 
 test/recaptcha_v2.sh covers minimal submission, numeric task IDs, required configuration,
 and one result lookup for ready, processing, API errors, and HTTP failures.
-test/requests.sh executes the remaining 23 examples in an isolated repository path with spaces,
+test/requests.sh executes the remaining 27 examples in an isolated repository path with spaces,
 from another working directory. A poisoned .env proves there is no implicit configuration load.
 Fixtures in test/fixtures/requests.json define synthetic configuration and expected JSON fields.
 Tests check one request per run, absence of sleeps, payload value types, proxy authentication,
 raw API errors, HTTP failure exit status, byte-exact Base64 image/instruction pairing,
 and CAPTCHA-specific result pass-through, including string puzzles.
-test/comment_validation.sh checks multiline response contracts in all 25 examples, including
+test/comment_validation.sh checks multiline response contracts in all 29 examples, including
 the pilot, common result lookup (processing and ready), and numeric account balance.
-Four negative regressions ensure invalid token/balance types and processing status are rejected.
+Six negative regressions ensure invalid token/balance types and processing status are rejected.
+test/friendly_captcha.sh checks optional script URLs independently on all four Friendly Captcha
+variants, missing required settings, and malformed proxy ports before transport.
 Comment responses are checked by schema, not by exact token values, timestamps, or click coordinates.
 The comment JSON extractor is test/comment-responses.awk; it never runs example code.
 test/assets.sh verifies all nine source asset hashes and references.
